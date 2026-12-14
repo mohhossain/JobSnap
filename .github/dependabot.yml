@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      expo-sdk:
+        patterns:
+          - expo
+          - expo-*
+          - react
+          - react-dom
+          - react-native
+          - react-native-*
+          - '@types/react*'
+      next:
+        patterns:
+          - next
+          - '@next/*'
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

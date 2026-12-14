@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+/* Neutral verification screen only. Phase 1 owns the product design system. */
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f5f5;
+  color: #171717;
+}
+
+body {
+  margin: 0;
+}

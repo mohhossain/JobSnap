@@ -1,0 +1,55 @@
+{
+  "name": "jobsnap-workspace",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=24.3.0 <25",
+    "pnpm": ">=10.34.10 <11"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @jobsnap/web --filter @jobsnap/mobile dev",
+    "dev:web": "pnpm --filter @jobsnap/web dev",
+    "dev:mobile": "pnpm --filter @jobsnap/mobile dev",
+    "build": "pnpm build:web && pnpm build:mobile",
+    "build:web": "pnpm --filter @jobsnap/web build",
+    "build:mobile": "pnpm --filter @jobsnap/mobile build",
+    "start:web": "pnpm --filter @jobsnap/web start",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit && pnpm -r typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm config:check",
+    "config:check": "node scripts/check-config.ts",
+    "mobile:check": "pnpm --filter @jobsnap/mobile exec expo install --check",
+    "mobile:doctor": "pnpm --filter @jobsnap/mobile exec expo-doctor",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:status": "supabase status",
+    "db:test": "supabase test db",
+    "audit:dependencies": "pnpm audit --audit-level high"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@iarna/toml": "2.2.5",
+    "@next/eslint-plugin-next": "16.5.1",
+    "@types/node": "24.19.5",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
+    "supabase": "2.122.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "4.1.12",
+    "yaml": "2.9.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohhossain/JobSnap.git"
+  }
+}

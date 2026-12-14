@@ -1,0 +1,15 @@
+node_modules
+pnpm-lock.yaml
+.next
+.expo
+dist
+build
+coverage
+*.tsbuildinfo
+expo-env.d.ts
+next-env.d.ts
+supabase/.temp
+supabase/.branches
+apps/mobile/ios
+apps/mobile/android
+artifacts

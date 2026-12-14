@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Review install scripts explicitly. No lifecycle scripts for arbitrary packages.
+onlyBuiltDependencies:
+  - '@tailwindcss/oxide'
+  - esbuild
+  - sharp
+  - supabase

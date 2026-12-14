@@ -1,0 +1,2 @@
+-- Intentionally empty in Phase 0. No real users, customer data, or credentials.
+-- Future seeds must be synthetic and work only against an isolated local database.
