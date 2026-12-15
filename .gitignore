@@ -28,3 +28,7 @@ apps/mobile/expo-env.d.ts
 artifacts/
 playwright-report/
 test-results/
+
+# Local development knowledge graph and isolated Graphify installation
+/.graphify-tools/
+/graphify-out/

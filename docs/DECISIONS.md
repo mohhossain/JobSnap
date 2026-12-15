@@ -33,3 +33,7 @@ Remote Supabase is the default for app development. The optional local CLI and D
 - Phase 7: hosting/provider accounts, production deployment approvals, backup restore evidence, monitored operational limits and finalized privacy/retention policy.
 
 Do not silently resolve these by adding features to Phase 0. Record material changes here and update the relevant architecture document.
+
+## Phase 1A design foundation
+
+The approved Modern Industrial palette maps to semantic light and dark roles in the shared package. Next.js exposes those values as CSS variables and follows system appearance. Expo's preview adds session-only appearance overrides. Both apps use local Inter files sourced from `@expo-google-fonts/inter@0.4.2` under the SIL Open Font License.

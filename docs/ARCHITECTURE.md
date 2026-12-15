@@ -1,6 +1,6 @@
 # Architecture
 
-Status: Phase 0 foundation. The two applications run verification screens only. No authentication flow, business tables, tenant policies, uploads, billing, or reporting product features are implemented.
+Status: Phase 1G. Mobile includes the session-only Workday, Projects, photography, Customers, and Business Profile workflows. Authentication, business tables, tenant policies, real uploads, billing, and reports remain future work.
 
 ## Repository and dependency direction
 
@@ -20,6 +20,20 @@ scripts            Repository configuration validation
 Applications depend on shared packages using `workspace:*`. Shared packages export TypeScript source; Next.js transpiles them and Expo's default Metro configuration resolves the workspace. They have no React, DOM, native-module, or server SDK runtime dependencies. Types flow from `types` to `core`; environment validation uses Zod. There is no build orchestrator, separate package publishing, or package output synchronization step. `pnpm typecheck` checks every package independently. `skipLibCheck` skips third-party declaration internals only; application checks remain strict.
 
 Native and browser components are separate. `productConfig` centralizes the working display name and company. Package names, Expo slug/scheme, and repository identifiers are stable technical identifiers; review them before the first native release if the working name changes. There are no store bundle/application IDs or signing profiles yet.
+
+## Mobile navigation
+
+Expo Router owns navigation state. The root stack presents the `(tabs)` group and the full-screen `/capture` route. Home is `/`. Projects, Customers, and Profile each keep their own nested stack, ready for detail and edit screens when those phases are approved. Use an index route for each tab's landing screen and add its detail routes to the same stack. Show the stack header for detail routes that need a native back action. Future authentication and onboarding flows belong outside the primary tab group.
+
+The tab bar places Capture in the center as an action. It opens one root-stack screen, covers the tab bar, and dismisses back to the originating stack. Closing a direct Capture link without a prior screen replaces it with Home. The current capture view is a permissions-free demonstration.
+
+The `/dev/design` and `/dev/components` routes sit under a root stack guard tied to `__DEV__`. Production navigation and direct links to those routes fall back to Home. Keep development previews outside the tab group. The appearance provider remains above all navigation so previews can exercise the same System, Light, and Dark modes as the shell.
+
+The Projects directory is `/projects`, with a shareable filter parameter. The existing `/project-preview/[id]` route now hosts the workspace and supports section parameters for photos, timeline, notes, customer, and report previews. New and Edit share the root workday panel, and Capture receives a stable project ID and optional category. The session-only workday provider owns customers, projects, photos, notes, timeline and report fixtures, simulated uploads, and unsaved project drafts. Save and status updates are local state changes, so both Home and Projects read the same data.
+
+Phase 1F adds a full-screen simulated Capture route and a project-scoped media route for viewing photos and comparisons. The existing workspace provider owns one temporary capture session and the saved photo and comparison records. Photo saves update project recency and append one activity event to the project timeline and Home. Gallery counts are derived from photos. A comparison stores two same-project photo IDs; deleting or recategorizing a source photo removes the comparison when the pairing becomes invalid. Camera and import controls use bundled samples in session memory. Device media and uploads remain Phase 4 work.
+
+Phase 1G uses the existing `WorkspaceProvider` as the sole owner of mock customer and business profile state. Customer IDs survive changes to contact details and archival. Project addresses remain independent snapshots and can be changed explicitly in the job form. Archived customers remain visible on associated projects and can be restored in the directory. Customer-preselected New Job routes accept only active IDs. Business logo selection stores a local sample-mark ID in the profile draft. It resets on reload along with all other session data. Business profile and contact data are available for later reporting.
 
 ## Planned runtime boundaries
 

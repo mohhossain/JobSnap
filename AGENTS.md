@@ -3,10 +3,18 @@
 ## Project context and scope
 
 - This is an independent project for Omnas Labs LLC, currently using the working name JobSnap. It has no affiliation with Finnity or its development team. Do not reuse external project infrastructure, credentials, or proprietary code.
-- **Current development phase: Phase 0 — Technical foundation.** Respect this phase and the user's approved scope. Never implement features outside that scope or automatically proceed to a later phase. A newer explicit user instruction can authorize a scope change; update the documentation accordingly.
-- Phase 0 permits repository/tooling setup, application starter screens for verification, shared packages, local environment configuration, CI, testing infrastructure, and documentation. MVP features are documented only. Do not create the complete production database schema, production screens, upload engine, email/PDF/billing integrations, or final visual identity in this phase.
+- **Current development phase: Phase 1H — Final UI polish and Phase 1 closure.** Respect the user's approved scope. A newer explicit user instruction can authorize a scope change.
+- Phase 1H permits targeted polish to the approved Phase 1 workflows and preparation of the Phase 2 handoff. Stop for approval after Phase 1H. Phase 2, real device media, persistence, and backend features require separate authorization.
 - Read the relevant documents before modifying architecture: `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, `docs/SECURITY.md`, `docs/STORAGE.md`, `docs/DESIGN.md`, `docs/ROADMAP.md`, and `docs/DECISIONS.md`. Read only the subset needed for the change, plus any more specific instructions.
 - Keep working-name display values centralized. Avoid hardcoding the product name into business logic, data contracts, and reusable packages.
+
+## Local code graph
+
+- Before broad repository exploration, use the existing local Graphify index to locate relevant source files, components, routes, dependencies, and tests. Query only the relevant parts of the graph and never load the entire graph into context. Skip graph queries when the relevant source file is already known.
+- Treat source code as authoritative. Read the relevant source before editing, reuse existing implementations, and read only the documentation needed for the task.
+- At the end of each implementation task with relevant source changes, run `.graphify-tools/tools/graphifyy/bin/python scripts/graphify-local.py` once from the repository root. Skip the refresh if no relevant files changed.
+- Handle graph maintenance as part of the task without requiring manual work from the developer. If graph generation fails, report the issue and continue normal development.
+- Keep graph processing local and avoid external AI APIs and their costs. Open the HTML dashboard only on request. See [the development checkpoint](docs/DEVELOPMENT.md) for setup.
 
 ## Implementation standards
 
@@ -37,6 +45,14 @@
 - Never introduce breaking database changes without documented migrations. Follow the migration strategy, test constraints/RLS on clean local databases, and avoid destructive changes without a recoverable plan.
 - **Never modify production databases without explicit authorization.**
 - **Never create paid infrastructure without approval. Do not deploy to production automatically.**
+
+## UI acceptance checklist
+
+Apply the permanent standard in `docs/DESIGN.md` to every UI task, including customer-facing and marketing screens.
+
+- Use semantic tokens and visible hierarchy. Remove redundant copy, decorative UI, nested cards, and template dashboard styling. Give photos, status, and the next useful action room to read.
+- Check 48-point targets, WCAG 2.2 AA contrast, large text and wrapping, keyboard focus, screen reader labels and states, and plain-language feedback. Demonstrate loading, empty, disabled, error, and offline states where applicable.
+- Review the actual rendered UI in light and dark at typical and narrow mobile widths where supported. Exercise relevant interactions and revise visual or usability issues before completion. Report coverage and limitations explicitly. Do not request screen-recording permissions for verification.
 
 ## Validation and completion
 

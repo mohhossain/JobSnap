@@ -24,6 +24,8 @@
     "format:check": "prettier --check .",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm config:check",
     "config:check": "node scripts/check-config.ts",
+    "graph:update": ".graphify-tools/tools/graphifyy/bin/python scripts/graphify-local.py",
+    "graph:open": "open graphify-out/graph.html",
     "mobile:check": "pnpm --filter @jobsnap/mobile exec expo install --check",
     "mobile:doctor": "pnpm --filter @jobsnap/mobile exec expo-doctor",
     "db:start": "supabase start",

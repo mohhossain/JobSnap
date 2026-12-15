@@ -7,7 +7,7 @@ const config: ExpoConfig = {
   scheme: 'jobsnap',
   version: '0.0.0',
   orientation: 'portrait',
-  userInterfaceStyle: 'light',
+  userInterfaceStyle: 'automatic',
   plugins: ['expo-router'],
   experiments: { typedRoutes: true },
   web: { bundler: 'metro', output: 'single' },

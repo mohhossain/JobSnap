@@ -2,7 +2,7 @@
 
 ## Delivery rules and present status
 
-**Current authorized phase: Phase 0 — Technical foundation.** This roadmap describes future work; it is not authorization to start later phases or evidence that any phase has passed verification. Do not automatically advance to the next phase.
+**Current authorized work: Phase 1H — Final UI polish and Phase 1 closure.** Stop after Phase 1H for approval.
 
 For each phase, record the implemented scope, commands and manual checks performed, actual results, and unresolved issues. An unavailable dependency, service, simulator, or device makes the corresponding check **unverified**, not passed. Do not describe the system as production-ready because its foundation builds.
 
@@ -36,6 +36,8 @@ Business tables and policies are proposals in Phase 0. Review [DATABASE.md](DATA
 
 ## Phase 1 — Design system and navigation
 
+Phase 1A, Phase 1B, and the approved Phase 1B.1 refinement are complete. The approved Phase 1C shell makes Capture a full-screen action. Phase 1D adds the Home daily workspace, session-only project creation and photo status demonstrations, and minimal project previews. Phase 1E adds the mock Projects directory, name-first create/edit form, photo-led workspace, notes, timeline, status changes, and targeted Home refinements. Phase 1F adds the approved interaction refinements, simulated multi-photo Capture and review, gallery management, a full-screen viewer, and session-only before-and-after comparisons. Phase 1F.1 revises camera controls, capture review, gallery density and selection, and the comparison editor for design approval. The approved Phase 1F.2 polishes the photo controls and comparison canvas, and adds a development-only high-volume gallery fixture. See [the development checkpoint](DEVELOPMENT.md#deferred-phase-1f-polish) for the remaining photo polish. Backend work remains separately scoped.
+
 **Scope:** Visual identity, semantic tokens, reusable primitives, native/web application shells, and approved navigation. No functional authentication, projects, or upload engine.
 
 **Acceptance criteria**
@@ -51,6 +53,42 @@ Business tables and policies are proposals in Phase 0. Review [DATABASE.md](DATA
 2. Check responsive web layout, keyboard interaction, focus visibility, screen readers, text scaling, contrast, touch targets, reduced motion, and native safe areas.
 3. Exercise navigation on available iOS and Android devices or simulators and web; record missing coverage.
 4. Run lint, formatting, type checks, and relevant component/navigation tests.
+
+### Phase 1G — Customers and Business Profile
+
+**Customers**
+
+- Provide an alphabetically sorted directory with search across customer name, company, phone, and email. Show each name, optional company, and associated project count. Make Add customer easy to find and provide distinct empty and no-results states.
+- Support creating and editing a required customer name and optional company, phone, email, address, and notes. Use appropriate keyboards, validation, shared form components, and unsaved-change protection.
+- Show contact information, call and email actions where available, and associated projects with current status. Let users open projects or start a new job with the customer preselected.
+- Support archiving and restoring. Preserve project links and historical records, exclude archived customers from the default active picker, and prevent destructive deletion of customers with associated projects.
+
+**Business Profile and Profile tab**
+
+- Provide a Business Profile section for business name, owner or contact name, logo with local preview, phone, email, address, and optional website. Support selecting, replacing, and removing a logo using local or simulated assets.
+- Organize the Profile tab around Business profile, Personal account information, and Appearance using the existing theme system. Billing, subscriptions, authentication, and team management remain out of scope.
+- Business branding and contact details are intended for future reporting and shared project material. Report generation and external sharing remain out of scope.
+
+**Architecture and design**
+
+- Use the existing session-only mock workspace as the source of truth for customers and business profile data. Preserve stable customer IDs and integrate with the New Job and Edit Job customer picker.
+- Supabase, R2, authentication, and remote persistence remain out of scope. Add dependencies only if strictly necessary.
+- Use the approved mobile-first design, tokens, components, and navigation. Keep primary actions accessible and support 320px, 390px, and 430px in light and dark appearance.
+
+**Acceptance and verification**
+
+- Create, search, sort, view, edit, archive, and restore customers. Verify their information and project relationships across the directory, details, projects, and picker, including customer-preselected new jobs and existing associations after edits and archival.
+- View and edit the business profile. Verify logo selection, replacement, removal, and preview.
+- Verify validation, unsaved-change protection, empty states, and missing optional data. Preserve Phase 1A–1F functionality.
+- Run lint, type checking, and automated tests, including customer relationship, archival, edit, and validation regressions. Exercise every new flow on Expo web and capture a local screenshot gallery across the three widths in both themes. Document unverified native and accessibility behavior, refresh Graphify, and leave Expo running.
+- Stop after Phase 1G for design approval. Phase 1H requires separate authorization.
+
+### Phase 1H — Final UI polish and Phase 1 closure
+
+- Polish customer identity, archive and restore actions, dedicated editors, and Profile and Business Profile hierarchy. Preserve existing routes and session behavior.
+- Surface saved comparisons from the gallery toolbar, give new comparisons one general entry point, label the alternate view Split, and keep selection controls usable at narrow widths.
+- Verify core contractor workflows, supported widths and themes, and applicable accessibility behavior. Capture only major visual and structural changes.
+- Document simulations, fixtures, remaining device verification, and the [Phase 2 handoff](DEVELOPMENT.md#phase-2-handoff). Stop for approval before starting Phase 2.
 
 ## Phase 2 — Authentication and business onboarding
 
