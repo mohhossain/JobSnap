@@ -16,7 +16,7 @@
     "@jobsnap/types": "workspace:*",
     "@jobsnap/validation": "workspace:*",
     "@supabase/supabase-js": "2.120.0",
-    "next": "16.5.1",
+    "next": "16.5.3",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "server-only": "0.0.1"
